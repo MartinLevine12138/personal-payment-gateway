@@ -1,0 +1,39 @@
+{
+	"name": "personal-payment-web",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"dev:local": "node scripts/local-dev.mjs",
+		"dev:worker": "wrangler dev --port 8787 --persist-to .wrangler/state",
+		"dev:db": "wrangler d1 migrations apply payment-auth --local --persist-to .wrangler/state",
+		"build": "next build",
+		"build:static": "STATIC_EXPORT=1 next build",
+		"deploy": "pnpm build:static && wrangler deploy",
+		"start": "next start",
+		"lint": "biome check",
+		"test": "vitest run",
+		"format": "biome format --write",
+		"types:worker": "wrangler types"
+	},
+	"dependencies": {
+		"hono": "^4.13.4",
+		"next": "16.3.2",
+		"react": "19.2.8",
+		"react-dom": "19.2.8",
+		"uqr": "^0.1.3"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.10",
+		"@cloudflare/workers-types": "^5.20260823.1",
+		"@tailwindcss/postcss": "^4",
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"tailwindcss": "^4",
+		"typescript": "^7.0.2",
+		"vitest": "^4.1.11",
+		"wrangler": "^4.125.0"
+	},
+	"packageManager": "pnpm@11.21.0"
+}

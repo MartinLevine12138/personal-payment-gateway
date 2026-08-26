@@ -1,0 +1,59 @@
+# 复制为 .dev.vars 后按需修改；不要提交真实密钥。修改后需重启 `pnpm dev:worker`。
+
+# 用于签名管理员 Cookie，并 AES-GCM 加密保存未完成订单的支付链接 token。
+# 生产环境请使用固定的随机长字符串（例如 `openssl rand -base64 32`）；上线并产生订单后不要随意轮换。
+COOKIE_SIGNING_KEY=dev-cookie-signing-key-change-me
+
+# 用于 HMAC 哈希设备 ID。
+DEVICE_PEPPER=dev-device-pepper-change-me
+# 用于 HMAC 哈希买家与管理员会话 ID。
+SESSION_PEPPER=dev-session-pepper-change-me
+# 用于 HMAC 哈希风险指纹。
+FINGERPRINT_PEPPER=dev-fingerprint-pepper-change-me
+# 用于访问密钥和管理员密码的 PBKDF2 派生。
+ACCESS_KEY_PEPPER=dev-access-key-pepper-change-me
+# 首次创建管理员账户时必须在初始化页面输入的部署密钥；生产通过 Wrangler Secret 配置。
+INITIALIZATION_SECRET=dev-initialization-secret-change-me
+# 访问密钥与管理员密码的 PBKDF2-SHA-256 迭代次数；修改后需先做 Worker CPU 压测。
+PBKDF2_ITERATIONS=60000
+# 每个买家 QQ 允许的活跃设备数；默认一台主设备加一台换机设备。
+MAX_ACTIVE_DEVICES=2
+# `degraded` 时拒绝新订单，但保留管理员审核与已购访问；其他值视为正常。
+CAPACITY_MODE=normal
+
+# Cloudflare Turnstile 服务端密钥；`dev-bypass` 仅本地开发使用，表示接受任意非空 token。
+# 生产环境必须与下方 Site Key 使用同一 Turnstile 站点的密钥对。
+TURNSTILE_SECRET=dev-bypass
+# Cloudflare Turnstile 站点密钥；买家下单、付款申报和登录页面会按此值渲染验证控件。
+TURNSTILE_SITE_KEY=
+
+# 微信收款码的原始扫码内容，用来生成页面二维码；填写 `wxp://...` 或二维码中编码的 URL，不是图片路径。
+WECHAT_QR_PAYLOAD=https://example.invalid/wechat-pay
+# 收款码配置标识，会随订单保存为快照，方便在更换多张收款码后追溯订单使用的码。
+WECHAT_QR_CONFIG_ID=wechat-primary
+
+# 允许发起写接口请求的网页 Origin，多个值以英文逗号分隔，例如 `https://pay.example.com`；不要带末尾斜杠。
+APP_ORIGIN=http://localhost:3000,http://127.0.0.1:3000
+# QQ Bot、管理员 App 一次性链接使用的站点 Origin；生产必须为 HTTPS 且不带末尾斜杠。
+APP_PUBLIC_ORIGIN=http://localhost:3000
+
+# 授权产品的稳定内部标识；数据库以它区分同一 QQ 的产品授权，上线后不要随意更改。
+PRODUCT_CODE=bootloader-unlock
+# 展示在买家首页和接口响应中的商品名称。
+PRODUCT_NAME=设备解锁授权
+# 新订单的固定应付金额，单位为分，必须是正整数；例如 3990 表示 ¥39.90，不要填写小数。
+PAY_AMOUNT_CENTS=3990
+
+# 创建后尚未申报付款的订单有效期，单位为毫秒；900000 表示 15 分钟，超时后订单标记为 EXPIRED。
+ORDER_TTL_MS=900000
+# 已申报付款但未审核的等待时长，单位为毫秒；1800000 表示 30 分钟，超时后标记为 REVIEW_REQUIRED，仍可人工审核。
+REVIEW_TTL_MS=1800000
+# 是否接受新订单；仅精确填写 `false` 才关闭新购，其他值或留空均视为开启，已创建订单和后台审核不受影响。
+NEW_ORDERS_ENABLED=true
+
+# QQ Bot 的应用 ID；生产应通过 Wrangler Secret 保存。
+QQ_BOT_APP_ID=
+# QQ Bot 的应用密钥；用于获取 access token，也用于 QQ 回调的 Ed25519 验签。
+QQ_BOT_CLIENT_SECRET=
+# 兼容独立配置。QQ 官方实际使用 Bot Secret 进行回调验签，通常留空即可复用 QQ_BOT_CLIENT_SECRET。
+QQ_BOT_WEBHOOK_SECRET=

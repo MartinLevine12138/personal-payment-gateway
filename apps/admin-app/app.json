@@ -1,0 +1,22 @@
+{
+	"expo": {
+		"name": "授权管理",
+		"slug": "payment-admin-app",
+		"scheme": "payment-admin",
+		"version": "0.1.0",
+		"orientation": "portrait",
+		"userInterfaceStyle": "light",
+		"ios": {
+			"bundleIdentifier": "com.example.paymentadmin"
+		},
+		"android": {
+			"package": "com.example.paymentadmin"
+		},
+		"plugins": ["expo-camera", "expo-notifications", "expo-secure-store"],
+		"extra": {
+			"eas": {
+				"projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+			}
+		}
+	}
+}
